@@ -195,6 +195,50 @@
       color: #FFFFFF;
     }
 
+    /* ANUNCIO FLOTANTE MINI INFLUENCERS (5 SEGUNDOS) */
+    .promo-banner {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 50;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      background: #080808;
+      border: 1px solid #FFD700;
+      border-radius: 10px;
+      padding: 14px 36px 14px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    }
+    .promo-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+    .promo-close-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #000000;
+      color: #d4d4d4;
+      font-size: 0.75rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .promo-close-btn:hover {
+      border-color: #FFD700;
+      color: #FFD700;
+    }
+
     .floating-cart {
       position: fixed;
       bottom: 0;
@@ -297,6 +341,22 @@
   </style>
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col selection:bg-gold selection:text-black">
+
+  <!-- Anuncio Flotante Temporal (5s) -->
+  <aside id="influencerPromoBanner" class="promo-banner" role="region" aria-label="Invitación Mini Influencers">
+    <button type="button" class="promo-close-btn" onclick="cerrarAnuncioInfluencer()" aria-label="Cerrar anuncio">✕</button>
+    <div onclick="irAPostularseInfluencer()" class="cursor-pointer group">
+      <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold block mb-1">
+        Dxnzz Ventas · Mini Influencers
+      </span>
+      <p class="text-xs text-white leading-snug font-normal">
+        ¿Quieres ser parte de nuestro equipo de Mini Influencers y ganar premios totalmente gratis?
+      </p>
+      <span class="inline-block mt-2 text-[11px] text-gold group-hover:underline font-medium">
+        Postularme ahora →
+      </span>
+    </div>
+  </aside>
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10">
@@ -1090,6 +1150,40 @@
     let ofertaPendiente = null;
     let recompensaCanjeada = null;
     let calificacionSeleccionada = 5;
+    let promoBannerTimer = null;
+
+    function cerrarAnuncioInfluencer() {
+      const banner = document.getElementById('influencerPromoBanner');
+      if (promoBannerTimer) {
+        clearTimeout(promoBannerTimer);
+        promoBannerTimer = null;
+      }
+      if (banner) {
+        banner.classList.remove('show');
+      }
+    }
+
+    function irAPostularseInfluencer() {
+      cerrarAnuncioInfluencer();
+      mostrarVistaInfluencer('postular');
+      const seccion = document.getElementById('mini-influencers');
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: 'smooth' });
+      }
+      setTimeout(() => {
+        const inputNombre = document.getElementById('infNombre');
+        if (inputNombre) inputNombre.focus();
+      }, 350);
+    }
+
+    function iniciarAnuncioInfluencer() {
+      const banner = document.getElementById('influencerPromoBanner');
+      if (!banner) return;
+      banner.classList.add('show');
+      promoBannerTimer = setTimeout(() => {
+        cerrarAnuncioInfluencer();
+      }, 5000);
+    }
 
     function abrirFaqMiniInfluencer() {
       const details = document.getElementById('faq-mini-influencer');
@@ -1505,6 +1599,7 @@
       actualizarSesionUI();
       actualizarPanelInfluencer();
       actualizarBarraFlotante();
+      iniciarAnuncioInfluencer();
     });
 
     function verificarIdEnTiempoReal() {
