@@ -402,7 +402,7 @@
         placeholder="Ej. 1928458027"
         autocomplete="off"
         oninput="verificarIdEnTiempoReal()"
-        class="w-full bg-black border border-white/15 focus:border-gold rounded px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition"
+        class="w-full bg-black border border-white/15 rounded px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition"
       />
       <div id="playerIdError" class="error-msg">ID inválido o incorrecto</div>
 
@@ -625,32 +625,43 @@
       </div>
 
       <div class="max-w-2xl mx-auto bg-[#070707] border border-white/10 rounded-lg p-6 text-center space-y-5">
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Interbancaria Local</h3>
-          <p class="text-xs text-neutral-400 mt-0.5 font-light">BBVA / Banco Azteca / BanCoppel, etc.</p>
-          <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-            170180016433075336
-          </div>
+        <div class="space-y-2">
+          <p class="text-xs text-neutral-400 font-light">
+            Consulta las cuentas y claves para realizar tu transferencia cuando estés listo.
+          </p>
+          <button type="button" id="btnToggleTransferencia" onclick="alternarDatosTransferencia()" class="border border-gold text-gold hover:bg-gold hover:text-black text-xs uppercase tracking-wider px-5 py-2 rounded transition">
+            Mostrar Datos de Transferencia
+          </button>
         </div>
 
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Internacional (países fuera de México)</h3>
-          <p class="text-xs text-neutral-400 mt-0.5 font-light">Transferencias Internacionales / SWIFT</p>
-          <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-            170002404093481270
+        <div id="datosTransferenciaPanel" class="hidden space-y-5 pt-2">
+          <div>
+            <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Interbancaria Local</h3>
+            <p class="text-xs text-neutral-400 mt-0.5 font-light">BBVA / Banco Azteca / BanCoppel, etc.</p>
+            <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+              170180016433075336
+            </div>
           </div>
-        </div>
 
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Código BIC o SWIFT</h3>
-          <p class="text-xs text-neutral-400 mt-0.5 font-light">Para transferencias internacionales</p>
-          <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-            REVOMXM2
+          <div>
+            <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Internacional (países fuera de México)</h3>
+            <p class="text-xs text-neutral-400 mt-0.5 font-light">Transferencias Internacionales / SWIFT</p>
+            <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+              170002404093481270
+            </div>
           </div>
-        </div>
 
-        <div class="bg-black border border-gold/40 rounded p-3.5 text-xs text-neutral-300 font-light">
-          📸 Nota: Toma captura de pantalla a tu comprobante de pago para enviarla al chatear con nosotros.
+          <div>
+            <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Código BIC o SWIFT</h3>
+            <p class="text-xs text-neutral-400 mt-0.5 font-light">Para transferencias internacionales</p>
+            <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+              REVOMXM2
+            </div>
+          </div>
+
+          <div class="bg-black border border-gold/40 rounded p-3.5 text-xs text-neutral-300 font-light">
+            📸 Nota: Toma captura de pantalla a tu comprobante de pago para enviarla al chatear con nosotros.
+          </div>
         </div>
 
         <div class="pt-3 border-t border-white/10">
@@ -1074,6 +1085,23 @@
       if (details) details.open = true;
     }
 
+    function alternarDatosTransferencia(forzarMostrar = null) {
+      const panel = document.getElementById('datosTransferenciaPanel');
+      const btn = document.getElementById('btnToggleTransferencia');
+      if (!panel || !btn) return;
+
+      const mostrar = forzarMostrar !== null ? forzarMostrar : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !mostrar);
+
+      if (mostrar) {
+        btn.textContent = "Ocultar Datos de Transferencia";
+        btn.className = "border border-white/20 text-neutral-300 hover:border-gold hover:text-gold text-xs uppercase tracking-wider px-5 py-2 rounded transition";
+      } else {
+        btn.textContent = "Mostrar Datos de Transferencia";
+        btn.className = "border border-gold text-gold hover:bg-gold hover:text-black text-xs uppercase tracking-wider px-5 py-2 rounded transition";
+      }
+    }
+
     let miniInfluencerData = JSON.parse(localStorage.getItem('dxnzz_mini_influencer_v1')) || null;
 
     function mostrarVistaInfluencer(vista) {
@@ -1294,6 +1322,7 @@
 
       recompensaCanjeada = { nombre: nombreRecompensa, costo: costoPuntos };
       calcularTotal();
+      alternarDatosTransferencia(true);
       document.getElementById('metodos-pago').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1463,7 +1492,7 @@
       const playerId = inputIdElem.value.trim();
 
       if (playerId.length >= 8) {
-        inputIdElem.style.borderColor = "#FFD700";
+        inputIdElem.style.borderColor = "#22c55e";
         errorMsg.style.display = "none";
         return true;
       }
@@ -1484,7 +1513,7 @@
         errorMsg.style.display = "block";
         return false;
       }
-      inputIdElem.style.borderColor = "#FFD700";
+      inputIdElem.style.borderColor = "#22c55e";
       errorMsg.style.display = "none";
       return true;
     }
@@ -1507,8 +1536,10 @@
       const estaEnPagos = rect.top <= window.innerHeight && rect.bottom >= 0;
 
       if (!estaEnPagos && window.scrollY < seccionPagos.offsetTop - 250) {
+        alternarDatosTransferencia(true);
         seccionPagos.scrollIntoView({ behavior: 'smooth' });
       } else {
+        alternarDatosTransferencia(true);
         document.getElementById('customModal').style.display = 'grid';
       }
     }
@@ -1517,6 +1548,7 @@
       if (!validarPlayerId()) return;
       ofertaPendiente = { nombre, precio };
       calcularTotal();
+      alternarDatosTransferencia(true);
       document.getElementById('metodos-pago').scrollIntoView({ behavior: 'smooth' });
     }
 
