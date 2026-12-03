@@ -391,7 +391,7 @@
   <!-- Contenido Principal -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
 
-    <!-- Campo ID de Jugador + Código Mini Influencer -->
+    <!-- Campo ID de Jugador + Desplegable Código Mini Influencer -->
     <section id="playerBoxSection" class="max-w-xl mx-auto mb-10 bg-[#080808] border border-white/15 rounded-lg p-5 sm:p-6">
       <label for="playerId" class="block text-xs uppercase tracking-wider text-gold font-medium mb-2">
         Ingresa tu ID de Free Fire (Mín. 8 dígitos) *
@@ -406,22 +406,33 @@
       />
       <div id="playerIdError" class="error-msg">ID inválido o incorrecto</div>
 
-      <div class="mt-4 pt-4 border-t border-white/10">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <label for="influencerCodeInput" class="text-[11px] text-neutral-400">
-            Código de Mini Influencer (Opcional)
-          </label>
-          <a href="#faq-mini-influencer" onclick="abrirFaqMiniInfluencer()" class="text-[11px] text-gold hover:underline">
-            ¿Cómo funciona?
-          </a>
+      <div class="mt-3">
+        <button
+          type="button"
+          id="btnToggleInfluencerBox"
+          onclick="alternarSeccionInfluencer()"
+          class="text-[11px] text-gold hover:underline focus:outline-none"
+        >
+          ¿Tienes código de Mini Influencer?
+        </button>
+
+        <div id="influencerBoxContent" class="hidden mt-3 pt-3 border-t border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="influencerCodeInput" class="text-[11px] text-neutral-400">
+              Código de Mini Influencer (Opcional)
+            </label>
+            <a href="#faq-mini-influencer" onclick="abrirFaqMiniInfluencer()" class="text-[11px] text-gold hover:underline">
+              ¿Cómo funciona?
+            </a>
+          </div>
+          <input
+            type="text"
+            id="influencerCodeInput"
+            placeholder="Ej. DXN-MINI123"
+            autocomplete="off"
+            class="w-full bg-black border border-white/15 focus:border-gold rounded px-3.5 py-2 text-xs text-white uppercase outline-none transition"
+          />
         </div>
-        <input
-          type="text"
-          id="influencerCodeInput"
-          placeholder="Ej. DXN-MINI123"
-          autocomplete="off"
-          class="w-full bg-black border border-white/15 focus:border-gold rounded px-3.5 py-2 text-xs text-white uppercase outline-none transition"
-        />
       </div>
     </section>
 
@@ -1083,6 +1094,16 @@
     function abrirFaqMiniInfluencer() {
       const details = document.getElementById('faq-mini-influencer');
       if (details) details.open = true;
+    }
+
+    function alternarSeccionInfluencer(forzarMostrar = null) {
+      const content = document.getElementById('influencerBoxContent');
+      const btn = document.getElementById('btnToggleInfluencerBox');
+      if (!content || !btn) return;
+
+      const mostrar = forzarMostrar !== null ? forzarMostrar : content.classList.contains('hidden');
+      content.classList.toggle('hidden', !mostrar);
+      btn.textContent = mostrar ? "Ocultar código de Mini Influencer" : "¿Tienes código de Mini Influencer?";
     }
 
     function alternarDatosTransferencia(forzarMostrar = null) {
