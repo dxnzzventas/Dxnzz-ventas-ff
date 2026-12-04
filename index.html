@@ -195,7 +195,7 @@
       color: #FFFFFF;
     }
 
-    /* ANUNCIO FLOTANTE MINI INFLUENCERS (5 SEGUNDOS) */
+    /* ANUNCIO FLOTANTE MINI INFLUENCERS (10 SEGUNDOS) */
     .promo-banner {
       position: fixed;
       top: 76px;
@@ -342,7 +342,7 @@
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col selection:bg-gold selection:text-black">
 
-  <!-- Anuncio Flotante Temporal (5s) -->
+  <!-- Anuncio Flotante Temporal (10s) -->
   <aside id="influencerPromoBanner" class="promo-banner" role="region" aria-label="Invitación Mini Influencers">
     <button type="button" class="promo-close-btn" onclick="cerrarAnuncioInfluencer()" aria-label="Cerrar anuncio">✕</button>
     <div onclick="irAPostularseInfluencer()" class="cursor-pointer group">
@@ -1182,7 +1182,7 @@
       banner.classList.add('show');
       promoBannerTimer = setTimeout(() => {
         cerrarAnuncioInfluencer();
-      }, 5000);
+      }, 10000);
     }
 
     function abrirFaqMiniInfluencer() {
