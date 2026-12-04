@@ -398,7 +398,7 @@
       <nav class="hidden lg:flex items-center gap-5 text-xs text-neutral-400">
         <a href="#paquetes" class="hover:text-gold transition">Paquetes</a>
         <a href="#ofertas" class="hover:text-gold transition">Primera Recarga</a>
-        <a href="#metodos-pago" class="hover:text-gold transition">Pagos</a>
+        <a href="#metodos-pago" onclick="activarFlujoPagoAlEntrar()" class="hover:text-gold transition">Pagos</a>
         <a href="#reseñas" class="hover:text-gold transition">Reseñas</a>
         <a href="#puntos-section" class="hover:text-gold transition">Puntos VIP</a>
         <a href="#como-funciona" class="hover:text-gold transition">Cómo funciona</a>
@@ -711,7 +711,7 @@
       </div>
     </section>
 
-    <!-- Métodos de Pago y Flujo al Ir a Pagar -->
+    <!-- Flujo de Pago (Oculto hasta que van a pagar) -->
     <section id="metodos-pago" class="mt-20 pt-12 border-t border-white/10">
       <div class="border-b border-white/10 pb-4 mb-8">
         <span class="text-[10px] uppercase tracking-[0.28em] text-gold block">Finalizar Compra</span>
@@ -719,84 +719,83 @@
       </div>
 
       <div class="max-w-2xl mx-auto bg-[#070707] border border-white/10 rounded-lg p-6 text-center space-y-5">
-        <div class="space-y-2 text-left">
-          <label class="block text-xs uppercase tracking-widest text-gold font-semibold">
-            Selecciona tu forma de pago
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button
-              type="button"
-              id="opt-transferencia"
-              onclick="seleccionarFormaPago('Transferencia / CLABE')"
-              class="payment-option-card active"
-            >
-              <div>
-                <div class="text-xs font-semibold text-white">🏦 Transferencia / Depósito</div>
-                <div class="text-[11px] text-neutral-400 font-light">CLABE local o internacional</div>
-              </div>
-              <span class="text-xs font-semibold text-gold" id="check-transferencia">●</span>
-            </button>
-
-            <button
-              type="button"
-              id="opt-mercadopago"
-              onclick="seleccionarFormaPago('Mercado Pago / Tarjeta')"
-              class="payment-option-card"
-            >
-              <div>
-                <div class="text-xs font-semibold text-white">💳 Mercado Pago / Tarjeta</div>
-                <div class="text-[11px] text-neutral-400 font-light">Débito, crédito o saldo</div>
-              </div>
-              <span class="text-xs text-neutral-600" id="check-mercadopago">○</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-1">
+        <div id="flujoPagoEspera" class="space-y-2 py-2">
           <p class="text-xs text-neutral-400 font-light">
-            Consulta los datos de pago cuando estés listo para completar tu pedido.
+            Selecciona tus paquetes y presiona <strong class="text-gold font-medium">Ir a Pagar</strong> para elegir tu forma de pago y consultar los datos.
           </p>
-          <button type="button" id="btnToggleTransferencia" onclick="alternarDatosTransferencia()" class="border border-gold text-gold hover:bg-gold hover:text-black text-xs uppercase tracking-wider px-5 py-2 rounded transition">
-            Mostrar Datos de Pago
-          </button>
         </div>
 
-        <div id="datosTransferenciaPanel" class="hidden space-y-5 pt-2">
-          <div id="panelDetalleTransferencia" class="space-y-5">
-            <div>
-              <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Interbancaria Local</h3>
-              <p class="text-xs text-neutral-400 mt-0.5 font-light">BBVA / Banco Azteca / BanCoppel, etc.</p>
-              <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-                170180016433075336
-              </div>
-            </div>
+        <div id="flujoPagoActivo" class="hidden space-y-5 text-left">
+          <div class="space-y-2">
+            <label class="block text-xs uppercase tracking-widest text-gold font-semibold">
+              Selecciona tu forma de pago
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                id="opt-transferencia"
+                onclick="seleccionarFormaPago('Transferencia / CLABE')"
+                class="payment-option-card active"
+              >
+                <div>
+                  <div class="text-xs font-semibold text-white">🏦 Transferencia / Depósito</div>
+                  <div class="text-[11px] text-neutral-400 font-light">CLABE local o internacional</div>
+                </div>
+                <span class="text-xs font-semibold text-gold" id="check-transferencia">●</span>
+              </button>
 
-            <div>
-              <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Internacional (países fuera de México)</h3>
-              <p class="text-xs text-neutral-400 mt-0.5 font-light">Transferencias Internacionales / SWIFT</p>
-              <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-                170002404093481270
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Código BIC o SWIFT</h3>
-              <p class="text-xs text-neutral-400 mt-0.5 font-light">Para transferencias internacionales</p>
-              <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
-                REVOMXM2
-              </div>
+              <button
+                type="button"
+                id="opt-mercadopago"
+                onclick="seleccionarFormaPago('Mercado Pago / Tarjeta')"
+                class="payment-option-card"
+              >
+                <div>
+                  <div class="text-xs font-semibold text-white">💳 Mercado Pago / Tarjeta</div>
+                  <div class="text-[11px] text-neutral-400 font-light">Débito, crédito o saldo</div>
+                </div>
+                <span class="text-xs text-neutral-600" id="check-mercadopago">○</span>
+              </button>
             </div>
           </div>
 
-          <div id="panelDetalleMercadoPago" class="hidden space-y-3">
-            <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Pago con Mercado Pago / Tarjeta</h3>
-            <p class="text-xs text-neutral-400 font-light leading-relaxed">
-              Al confirmar tu pedido se abrirá WhatsApp con tu cotización y la forma de pago <strong class="text-white">Mercado Pago / Tarjeta</strong> para coordinar el cobro y enviarte tu comprobante.
-            </p>
-          </div>
+          <div id="datosTransferenciaPanel" class="space-y-5 pt-2 text-center border-t border-white/10">
+            <div id="panelDetalleTransferencia" class="space-y-5">
+              <div>
+                <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Interbancaria Local</h3>
+                <p class="text-xs text-neutral-400 mt-0.5 font-light">BBVA / Banco Azteca / BanCoppel, etc.</p>
+                <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+                  170180016433075336
+                </div>
+              </div>
 
-          <div class="bg-black border border-gold/40 rounded p-3.5 text-xs text-neutral-300 font-light">
-            📸 Nota: Toma captura de pantalla a tu comprobante de pago para enviarla al chatear con nosotros.
+              <div>
+                <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">CLABE Internacional (países fuera de México)</h3>
+                <p class="text-xs text-neutral-400 mt-0.5 font-light">Transferencias Internacionales / SWIFT</p>
+                <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+                  170002404093481270
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Código BIC o SWIFT</h3>
+                <p class="text-xs text-neutral-400 mt-0.5 font-light">Para transferencias internacionales</p>
+                <div class="mt-2 bg-black border border-white/15 rounded py-2.5 px-3 font-mono text-sm text-gold tracking-wider select-all">
+                  REVOMXM2
+                </div>
+              </div>
+            </div>
+
+            <div id="panelDetalleMercadoPago" class="hidden space-y-3">
+              <h3 class="text-xs uppercase tracking-widest text-gold font-semibold">Pago con Mercado Pago / Tarjeta</h3>
+              <p class="text-xs text-neutral-400 font-light leading-relaxed">
+                Al confirmar tu pedido se abrirá WhatsApp con tu cotización y la forma de pago <strong class="text-white">Mercado Pago / Tarjeta</strong> para coordinar el cobro y enviarte tu comprobante.
+              </p>
+            </div>
+
+            <div class="bg-black border border-gold/40 rounded p-3.5 text-xs text-neutral-300 font-light">
+              📸 Nota: Toma captura de pantalla a tu comprobante de pago para enviarla al chatear con nosotros.
+            </div>
           </div>
         </div>
 
@@ -942,7 +941,7 @@
         <div class="bg-[#070707] border border-white/10 rounded-lg p-4">
           <span class="text-[11px] font-semibold text-gold block mb-1.5">03</span>
           <h3 class="text-xs font-semibold text-white uppercase tracking-wider">Realiza tu Pago</h3>
-          <p class="text-xs text-neutral-400 mt-1 font-light leading-relaxed">Elige tu forma de pago y completa el monto exacto.</p>
+          <p class="text-xs text-neutral-400 mt-1 font-light leading-relaxed">Al ir a pagar, elige tu forma de pago y completa el monto exacto.</p>
         </div>
         <div class="bg-[#070707] border border-white/10 rounded-lg p-4">
           <span class="text-[11px] font-semibold text-gold block mb-1.5">04</span>
@@ -1198,6 +1197,7 @@
     const TASA_USD = 17.98;
     let monedaActual = 'MXN';
     let formaPagoSeleccionada = 'Transferencia / CLABE';
+    let flujoPagoVisible = false;
 
     const productosPrecios = {
       "110 Diamantes": 16,
@@ -1217,6 +1217,19 @@
     let recompensaCanjeada = null;
     let calificacionSeleccionada = 5;
     let promoBannerTimer = null;
+
+    function mostrarFlujoPago(mostrar = true) {
+      flujoPagoVisible = Boolean(mostrar);
+      const espera = document.getElementById('flujoPagoEspera');
+      const activo = document.getElementById('flujoPagoActivo');
+      if (espera) espera.classList.toggle('hidden', flujoPagoVisible);
+      if (activo) activo.classList.toggle('hidden', !flujoPagoVisible);
+      actualizarBarraFlotante();
+    }
+
+    function activarFlujoPagoAlEntrar() {
+      mostrarFlujoPago(true);
+    }
 
     function seleccionarFormaPago(metodo) {
       formaPagoSeleccionada = metodo;
@@ -1294,23 +1307,6 @@
       const mostrar = forzarMostrar !== null ? forzarMostrar : content.classList.contains('hidden');
       content.classList.toggle('hidden', !mostrar);
       btn.textContent = mostrar ? "Ocultar código de Mini Influencer" : "¿Tienes código de Mini Influencer?";
-    }
-
-    function alternarDatosTransferencia(forzarMostrar = null) {
-      const panel = document.getElementById('datosTransferenciaPanel');
-      const btn = document.getElementById('btnToggleTransferencia');
-      if (!panel || !btn) return;
-
-      const mostrar = forzarMostrar !== null ? forzarMostrar : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !mostrar);
-
-      if (mostrar) {
-        btn.textContent = "Ocultar Datos de Pago";
-        btn.className = "border border-white/20 text-neutral-300 hover:border-gold hover:text-gold text-xs uppercase tracking-wider px-5 py-2 rounded transition";
-      } else {
-        btn.textContent = "Mostrar Datos de Pago";
-        btn.className = "border border-gold text-gold hover:bg-gold hover:text-black text-xs uppercase tracking-wider px-5 py-2 rounded transition";
-      }
     }
 
     let miniInfluencerData = JSON.parse(localStorage.getItem('dxnzz_mini_influencer_v1')) || null;
@@ -1533,7 +1529,7 @@
 
       recompensaCanjeada = { nombre: nombreRecompensa, costo: costoPuntos };
       calcularTotal();
-      alternarDatosTransferencia(true);
+      mostrarFlujoPago(true);
       document.getElementById('metodos-pago').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1693,6 +1689,7 @@
       cargarReseñas();
       seleccionarEstrellas(5);
       seleccionarFormaPago(formaPagoSeleccionada);
+      mostrarFlujoPago(false);
       actualizarSesionUI();
       actualizarPanelInfluencer();
       actualizarBarraFlotante();
@@ -1748,11 +1745,11 @@
       const rect = seccionPagos.getBoundingClientRect();
       const estaEnPagos = rect.top <= window.innerHeight && rect.bottom >= 0;
 
-      if (!estaEnPagos && window.scrollY < seccionPagos.offsetTop - 250) {
-        alternarDatosTransferencia(true);
+      if (!flujoPagoVisible || (!estaEnPagos && window.scrollY < seccionPagos.offsetTop - 250)) {
+        mostrarFlujoPago(true);
         seccionPagos.scrollIntoView({ behavior: 'smooth' });
       } else {
-        alternarDatosTransferencia(true);
+        mostrarFlujoPago(true);
         document.getElementById('modalConfirmText').textContent =
           `Forma de pago: ${formaPagoSeleccionada}. ¿Confirmas que realizaste tu pago correctamente? De lo contrario, tu recarga no podrá ser procesada.`;
         document.getElementById('customModal').style.display = 'grid';
@@ -1763,7 +1760,7 @@
       if (!validarPlayerId()) return;
       ofertaPendiente = { nombre, precio };
       calcularTotal();
-      alternarDatosTransferencia(true);
+      mostrarFlujoPago(true);
       document.getElementById('metodos-pago').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1811,7 +1808,7 @@
         floatingCart.classList.remove('visible');
       }
 
-      if (rectPagos.top <= window.innerHeight - 100 && rectPagos.bottom >= 0) {
+      if (flujoPagoVisible && rectPagos.top <= window.innerHeight - 100 && rectPagos.bottom >= 0) {
         btnFlotante.textContent = "Terminar Pedido";
       } else {
         btnFlotante.textContent = "Ir a Pagar";
